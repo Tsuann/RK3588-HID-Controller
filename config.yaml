@@ -1,0 +1,65 @@
+# Standalone HID control config — keyboard + mouse composite.
+# Current Orange Pi 5 Ultra setup is stable with:
+#   sudo bash setup_gadget.sh rockchip-both
+# (Use rockchip-mouse for mouse-only mode.)
+#
+# 注意: 键盘使用无 LED 输出的 HID 描述符 (no_out_endpoint=1),
+# 避免 RK3588 DWC3 端点资源冲突. CapsLock 指示灯不工作但不影响输入.
+
+controller:
+  mouse_sensitivity: 1.0
+  throw_hold_time: 500
+  click_delay: 80
+  humanize: true
+
+  # 留空 = 自动检测 (推荐)。手动指定仅在自动检测失败时使用。
+  keyboard_device: ""
+  mouse_device: ""
+
+  aim:
+    move_steps: 16
+    step_delay: 1
+    settle_delay: 50
+    hold_time: 1200
+    enter_delay: 150
+    parabolic_factor: 0.15
+    target_x_ratio: 0.5
+    target_y_ratio: 0.30
+    fallback_y_offset: -60
+    charge_update_interval: 0.08
+    pid_kP: 0.55
+    pid_max_step: 24
+    pid_min_step: 0
+    pid_step_wait: 0.02
+    pid_align_threshold: 10
+    pid_max_iters: 40
+    pid_detect_interval: 2
+    aim_smoothing: 0.20
+    pre_throw_confirmations: 0
+    default_mode: hold_aim
+
+  pan:
+    amount: 120
+    default_direction: right
+    alternate: false
+    scan_width: 240
+
+  calibration:
+    offset_x: 0
+    offset_y: 0
+    scale_x: 1.0
+    scale_y: 1.0
+
+  keymap:
+    interact: w
+    throw_ball: r
+    run: shift
+    skill1: "1"
+    skill2: "2"
+    escape: esc
+    confirm: enter
+    focus: x
+
+logging:
+  level: INFO
+  log_dir: logs/
